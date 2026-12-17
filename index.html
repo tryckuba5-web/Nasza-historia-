@@ -1,1 +1,231 @@
 
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasza historia ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(160deg,#160b25,#672044,#bd527b);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 550px;
+  margin: 45px auto;
+  padding: 30px 20px;
+  border: 1px solid #ffffff50;
+  border-radius: 25px;
+  background: #ffffff15;
+  box-shadow: 0 10px 40px #0005;
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  color: #ffd5e6;
+  font-size: 34px;
+}
+
+h2 { color: #ffc0dc; }
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+button {
+  background: #ff6b9b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 23px;
+  margin: 12px 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#letter {
+  display: none;
+  background: #ffffff20;
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+
+.counter {
+  font-size: 23px;
+  color: #ffe0eb;
+  font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  color: #ffd2e4;
+}
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  animation: fly 7s linear forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heart">❤️</div>
+
+<h1>Dla Ciebie, Kochanie</h1>
+
+<p>
+Dwa miesiące razem...<br>
+A ja nadal nie mogę uwierzyć,<br>
+jakie mam szczęście, że Cię poznałem.
+</p>
+
+<h2>Nasza mała historia 💕</h2>
+
+<p>
+Każdy dzień z Tobą jest dla mnie wyjątkowy.
+Nie potrzebuję wielkich rzeczy.
+Wystarczy mi Twój uśmiech i Twoja obecność.
+</p>
+
+<h2>Już tyle czasu razem</h2>
+
+<div class="counter" id="counter"></div>
+
+<p>To dopiero początek naszej historii ❤️</p>
+
+<button onclick="openLetter()">
+Otwórz swoją niespodziankę 💌
+</button>
+
+<div id="letter">
+
+<h2>Moja najdroższa ❤️</h2>
+
+<p>
+Chciałbym Ci powiedzieć, że jesteś dla mnie kimś
+naprawdę wyjątkowym.
+<br><br>
+Może nie zawsze mam pieniądze na prezenty,
+może nie zawsze potrafię znaleźć odpowiednie słowa,
+ale jedno wiem na pewno.
+<br><br>
+Chcę być przy Tobie, wspierać Cię, rozśmieszać
+i tworzyć z Tobą kolejne piękne wspomnienia.
+<br><br>
+Dziękuję Ci za te dwa miesiące.
+Za każdy uśmiech, przytulenie i każdą wspólną chwilę.
+<br><br>
+Mam nadzieję, że to dopiero początek naszej historii.
+<br><br>
+Kocham Cię najmocniej na świecie. ❤️
+</p>
+
+<div class="heart">💕</div>
+
+</div>
+
+<button onclick="showLove()">
+Kliknij tutaj ❤️
+</button>
+
+<p id="surprise"></p>
+
+</div>
+
+<footer>
+Stworzone z miłością, specjalnie dla Ciebie ❤️
+<br>
+Na nasze 2 miesiące razem.
+</footer>
+
+<script>
+
+// ZMIEŃ DATĘ NA DZIEŃ ROZPOCZĘCIA WASZEGO ZWIĄZKU
+const startDate = new Date("2026-10-18T00:00:00");
+
+function updateCounter() {
+  const now = new Date();
+  const diff = now - startDate;
+
+  if (diff < 0) {
+    document.getElementById("counter").textContent =
+      "Nasza historia dopiero się zaczyna ❤️";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+
+  document.getElementById("counter").textContent =
+    days + " dni i " + hours + " godzin razem ❤️";
+}
+
+updateCounter();
+setInterval(updateCounter, 60000);
+
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display =
+    letter.style.display === "block" ? "none" : "block";
+}
+
+function showLove() {
+  document.getElementById("surprise").textContent =
+    "Kocham Cię! Wybrałbym Cię jeszcze milion razy! ❤️🥹";
+  hearts();
+}
+
+function hearts() {
+  for (let i = 0; i < 15; i++) {
+    const h = document.createElement("div");
+    h.className = "floating";
+    h.textContent = ["❤️","💕","💗","💖"][
+      Math.floor(Math.random()*4)
+    ];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = "25px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+setInterval(hearts, 2500);
+
+</script>
+
+</body>
+</html>
